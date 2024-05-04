@@ -8,6 +8,7 @@ use App\Product;
 use App\Business;
 use App\Category;
 use App\Advertisement;
+use App\AppSetting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
@@ -256,6 +257,28 @@ class BusinessController extends Controller
         return view('admin.business.products', ['products' => $products, 'business' => $business]);
 	}
 
+	public function deleteProduct($id)
+	{
+		$products = Product::where('id', $id)->get();
+        $products->delete();
+
+		try {
+			// Encuentra el objeto por su ID
+			$products = Product::findOrFail($id);
+	
+			// Elimina el objeto
+			$products->delete();
+	
+			// Responde con un mensaje de éxito
+			$messageDeleteProduct = 'El registro se borró correctamente.';
+		} catch (\Exception $e) {
+			// Maneja cualquier error que pueda ocurrir
+			$messageDeleteProduct = 'El registro no se borró correctamente.';
+		}
+
+		return redirect()->route('admin.business.products')->with('success', $messageDeleteProduct);
+	}
+
 	public function storeProduct(Request $request)
 	{
 		$validator = Validator::make($request->all(),
@@ -283,17 +306,18 @@ class BusinessController extends Controller
 
 		if ( $request->input('producto') && count($request->input('producto')) > 0 ) {
 			
-
 			for ( $i = 0; $i < count($request->input('producto')); $i++ ) {
+
 				$producto = new Product();
 
 				$producto->name = $request->input('producto')[$i];
 				$producto->description = $request->input('descripcion')[$i];
 				$producto->image = $request->input('imagen')[$i];
-				$producto->business_id = $request->input('business_id');
+				$producto->business_id = $request->input('business_id')[$i];
 				$producto->new_price = $request->input('precio')[$i];
-
+	
 				$producto->save();
+				
 			}
 		}
 

@@ -117,7 +117,7 @@ $(function(){
         }		
 	});
 
-	// boton "subir imagen de fondo" qr_pago
+	// boton "subir imagen de fondo" 
 	$('button.browse-background').on("click", function() {
 		var file = $(this).parents().find(".file-background");
 		file.trigger("click");
@@ -157,7 +157,9 @@ $(function(){
         }		
 	});
 
-	// boton "subir QR de pago" 
+	/*
+	* boton "subir QR de pago" 
+	*********/
 	$('button.browse-qr_pago').on("click", function() {
 		var file = $(this).parents().find(".file-qr_pago");
 		file.trigger("click");
@@ -197,7 +199,9 @@ $(function(){
         }		
 	});
 
-	// boton ""
+	/*
+	* producto
+	*********/
 	$('button.browse-product').on("click", function() {
 		var file = $(this).parents().find(".file-product");
 		file.trigger("click");
@@ -239,6 +243,11 @@ $(function(){
 
 	$('button.btn-agregar-producto').on('click', function(e){
 		e.preventDefault();
+		var _contador_producto = $('[name="_contador_producto"]').val();
+		var _business_id = $('[name="_business_id"]').val();
+		var _producto_id = $('[name="_producto_id"]').val();
+		var _estado = $('[name="_estado"]').val();
+		var _registrado = $('[name="_registrado"]').val();
 		var _producto = $('[name="_producto"]').val();
 		var _descripcion = $('[name="_descripcion"]').val();
 		var _img = $('[name="_product"]').val();
@@ -248,6 +257,13 @@ $(function(){
 		if ( _producto != '') {
 			var fila = '' +
 				'<tr>' + 
+					'<td>' + 
+						'<input type="hidden" name="contadorProducto[]" value="' + _contador_producto + '"/>' + 
+						'<input type="hidden" name="business_id[]" value="' + _business_id + '"/>' + 
+						'<input type="hidden" name="producto_id[]" value="' + _producto_id + '"/>' +
+						'<input type="hidden" name="estado[]" value="' + _estado + '"/>' +
+						'<input type="hidden" name="registrado[]" value="' + _registrado + '"/>' + 
+					'</td>' +
 					'<td>' + 
 						'<input type="hidden" name="producto[]" value="' + _producto + '"/>' + _producto +
 					'</td>' +
@@ -259,7 +275,7 @@ $(function(){
 						'<input type="hidden" name="descripcion[]" value="' + _descripcion + '"/>' + _descripcion +
 					'</td>' +
 					'<td>' + 
-						'<input type="hidden" name="precio[]" value="' + _precio + '"/>' + 'Bs.' + _precio +
+						'<input type="hidden" name="precio[]" value="' + _precio + '"/>' + _precio +
 					'</td>' +
 					'<td>' + 
 						'<button type="button" class="btn btn-sm btn-danger btn-quitar-producto"><i class="fa fa-times"></i></button>' +
@@ -277,6 +293,9 @@ $(function(){
 		fila.remove();
 	});
 
+	/*
+	* sucursal
+	*********/
 	$('button.btn-agregar-sucursal').on('click', function(e){
 		e.preventDefault();
 		var _sucursal = $('[name="_sucursal"]').val();

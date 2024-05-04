@@ -521,12 +521,13 @@
 	</div>
 </div>
 
+{{-- modal para avisos funcion JS en layouts/main.blade.php --}}
 <div class="modal fade" id="modal-aviso" tabindex="-1" role="dialog" aria-labelledby="ModalLabelAviso" aria-hidden="true">
 	<div class="modal-dialog modal-lg" role="document">
 		<div class="modal-content">
 			<div class="modal-body">
 				<h4 class="modal-title text-center" id="titulo-aviso"></h4>
-				<img src="" alt="" class="imagen-aviso img-fluid" id="imagen-aviso">
+				<img src="" alt="" class="mx-auto d-block img-fluid" id="imagen-aviso">
 				<p class="descripcion-aviso" id="descripcion-aviso"></p>
 				<button type="button" data-dismiss="modal" class="btn btn-dark btn-block">Cerrar</button>
 			</div>

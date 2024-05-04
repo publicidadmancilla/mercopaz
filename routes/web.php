@@ -81,6 +81,7 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function() {
 	Route::post('/business/store-advertisements', 'BusinessController@storeAdvertisements')->name('admin.business.storeAdvertisements');
 	Route::get('/business/{id}/branches', 'BusinessController@branches')->name('admin.business.branches');
 	Route::post('/business/store-branches', 'BusinessController@storeBranches')->name('admin.business.storeBranches');
+	Route::post('/business/delete-product', 'BusinessController@deleteProduct')->name('admin.business.deleteProduct');
 
 	Route::get('/banners/list', 'BannersController@index')->name('admin.banners.list');
 	Route::get('/banners/create', 'BannersController@create')->name('admin.banners.create');
@@ -91,8 +92,10 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function() {
 	Route::match(['get', 'post'], '/banners/store-banner', 'BannersController@storeBanner')->name('admin.banners.storeBanner');
 
 	Route::get('/products/list', 'ProductsController@index')->name('admin.products.list');
-	Route::get('/products/create', 'ProductsController@create')->name('admin.products.create');
+	Route::get('/products/business/{businessId}', 'ProductsController@showBusiness')->name('admin.products.showBusiness');
+	Route::get('/products/create/{businessId}', 'ProductsController@create')->name('admin.products.create');
 	Route::post('/products/store', 'ProductsController@store')->name('admin.products.store');
+	Route::match(['get', 'post'], '/products/store-imagen', 'ProductsController@storeImagen')->name('admin.products.storeImagen');
 	Route::get('/products/{id}/edit', 'ProductsController@edit')->name('admin.products.edit');
 	Route::post('/products/{id}/update', 'ProductsController@update')->name('admin.products.update');
 	Route::post('/products/{id}/destroy', 'ProductsController@destroy')->name('admin.products.destroy');

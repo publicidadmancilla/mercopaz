@@ -10,18 +10,29 @@ use App\Testimony;
 use App\AppSetting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Validator;
 
 class ProductsController extends Controller
 {
+        /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+    }
+
     /**
      * Display a listing of the resource.
      *
      * @return \Illuminate\Http\Response
      */
-    public function index($id)
+    public function showBusiness($businessId)
     {
-        $products = Product::find($id);
-        $business = Business::findOrFail($id);
+        $products = Product::where('business_id', $businessId)->get();
+        $business = Business::findOrFail($businessId);
 
         return view('admin.products.list', ['products' => $products, 'business' => $business]);
     }
@@ -31,9 +42,12 @@ class ProductsController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create($businessId)
     {
-        //
+        $business = Business::where('id', $businessId)->find();
+        $cities = City::all();
+		$categories = Category::all();
+		return view('admin.products.create', ['business' => $business, 'cities' => $cities, 'categories' => $categories]);
     }
 
     /**
@@ -44,7 +58,18 @@ class ProductsController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $this->validate($request, [
+			'producto' =>  'required'
+		]);
+		$product = new Product();
+        $product->business_id = $request->business_id ;  
+		$product->name = $request->producto;      
+		$product->description = $request->descripcion;
+        $product->image = $request->imagen;
+        $product->new_price = $request->precio;
+		$product->save();
+
+		return redirect()->route('admin.products.showBusiness', $request->business_id)->with('success', 'El registro se guardó correctamente.');
     }
 
     /**

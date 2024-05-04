@@ -147,6 +147,10 @@
 		align-content:center;
 	}
 
+	.product_name{
+		align-content:center;
+	}
+
 </style>
 
 @php
@@ -190,13 +194,17 @@ $link_whatsapp = 'https://wa.me/591'.$business->telefono_whatsapp.'?text=Hola, e
 		<div class="row d-flex">
 			@foreach ( $products as $product )
 			<div class="col-md-3 d-flex ftco-animate text-center">
+				{{-- css: block-20 => Imagen se sobrepone al texto
+				<div class="block-20 blog-entry align-self-stretch" style="width: 100%">
+				--}}
 				<div class="blog-entry align-self-stretch" style="width: 100%">
 					<a href="{{route('products.show', [ $business->id, $product->id] )}}" >
-					<img class="block-20 img-fluid _imagen-producto" src="{{ asset('uploads/products/' . $product->image ) }}">
-					<div class="text mt-3">
-						<h3 class="_titulo-producto"> {{ $product->name }} </h3>
-						<p class="heading text-2-lines _descripcion-producto">{{ $product->description }}</p>						
-					</div>
+						@if (!empty($product->image))
+							<img class="block-20 img-fluid _imagen-producto" src="{{ asset('uploads/products/' . $product->image ) }}" title="{{ $product->name.': '.$product->description }}" alt="{{ $product->name.': '.$product->description }}">
+						@endif
+						<span class="product_name"> {{ $product->name }} </span>
+						<div class="text mt-3">													
+						</div>
 					</a>
 				</div>
 			</div>

@@ -9494,12 +9494,17 @@ textarea.form-control {
   position: relative;
   border-top: 0;
   border-radius: 2px; }
+
   .blog-entry .text .heading {
-    font-size: 18px;
-    margin-bottom: 16px; }
-    .blog-entry .text .heading a {
+    font-size: 16px;
+    margin-bottom: 16px; 
+    color: #040505;  
+  }
+
+  .blog-entry .text .heading a {
       color: #000000; }
-      .blog-entry .text .heading a:hover, .blog-entry .text .heading a:focus, .blog-entry .text .heading a:active {
+
+  .blog-entry .text .heading a:hover, .blog-entry .text .heading a:focus, .blog-entry .text .heading a:active {
         color: #206dfb; }
   .blog-entry .text .meta-chat {
     color: #b3b3b3; }
@@ -9526,7 +9531,7 @@ textarea.form-control {
     line-height: 1.5;
     margin-bottom: 15px; }
   .block-23 ul li span {
-    color: block-23 ul li .icon }
+    color: #fff; }
   .block-23 ul li .icon, .block-23 ul li .text {
     display: table-cell;
     vertical-align: top; }
@@ -9534,11 +9539,11 @@ textarea.form-control {
     width: 40px;
     font-size: 18px;
     padding-top: 2px;
-    color: block-23 ul li .icon }
+    color: #fff}
   .block-23 ul li a {
-    color: block-23 ul li .icon }
+    color: #fff }
     .block-23 ul li a .icon {
-      color: block-23 ul li .icon!important; }
+      color: #fff important; }
 
 .block-6 .media-body p {
   font-size: 16px; }
@@ -9991,4 +9996,3 @@ div.category-wrap div.col-md-2:nth-child(6) div.top-category {
 
 .ftco-bg-dark {
   background: #343a40; }
-

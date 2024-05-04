@@ -201,9 +201,11 @@ if (!empty($business->qr_pago)) {
                  
 </style>
 
+@if (!empty($business->background_image))
 <div class="hero-wrap hero-wrap-2" style="background-image: url({{ asset('uploads/backgrounds/' . $business->background_image) }});" data-stellar-background-ratio="0.5">
 	<!-- <div class="overlay"></div> -->
 </div>
+@endif
 
 {{-- boton flotante de whatsapp --}}
 @if (!empty($business->telefono_whatsapp))
@@ -233,29 +235,25 @@ if (!empty($business->qr_pago)) {
 		</div>
 
 		<div class="row justify-content-center minh-100">
-
-
-
-					<div class="col-lg-5">
-						<img class="img-fluid rounded mx-auto d-block _imagen-producto" src="{{ asset('uploads/products/' . $product->image ) }}">
-					</div>	
-					<div class="col-lg-7">
-						
-							<h3 class="_titulo-producto text-center"> {{ $product->name }} </h3>
-							<p class="heading text-2-lines _descripcion-producto text-center">{{ $product->description }}</p>						
-							@if (!empty($product->old_price))
-							<h5 class="_titulo-producto text-center" id="producto_precio"> Bs. {{ $product->old_price }} </h5>
-							@endif
-							@if (!empty($product->new_price))
-							<h5 class="_titulo-producto text-center" id="producto_precio"> Bs. {{ $product->new_price }} </h5>
-							@endif
-							@if (!empty($business->qr_pago_image))
-							<h6 class="text-center" style="color: Black"> Pago por QR:</h6>
-							<img class="mx-auto d-block"  id="img-qr" src="{{ asset('uploads/qr_pagos/' . $business->qr_pago_image ) }}">
-							@endif
-					</div>
-
-
+			@if (!empty($product->image ))
+				<div class="col-lg-5">
+					<img class="img-fluid rounded mx-auto d-block _imagen-producto" src="{{ asset('uploads/products/' . $product->image ) }}">
+				</div>	
+			@endif
+				<div class="col-lg-7">						
+					<h3 class="_titulo-producto text-center"> {{ $product->name }} </h3>
+					<p class="heading text-2-lines _descripcion-producto text-center">{{ $product->description }}</p>						
+					@if (!empty($product->old_price))
+						<h5 class="_titulo-producto text-center" id="producto_precio"> Bs. {{ $product->old_price }} </h5>
+					@endif
+					@if (!empty($product->new_price))
+						<h5 class="_titulo-producto text-center" id="producto_precio"> Bs. {{ $product->new_price }} </h5>
+					@endif
+					@if (!empty($business->qr_pago_image))
+						<h6 class="text-center" style="color: Black"> Pago por QR:</h6>
+						<img class="mx-auto d-block"  id="img-qr" src="{{ asset('uploads/qr_pagos/' . $business->qr_pago_image ) }}">
+					@endif
+				</div>
 
 		</div>
 	</div>

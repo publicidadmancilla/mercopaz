@@ -16,7 +16,7 @@
 	}
 </style>
 
-<div class="hero-wrap hero-wrap-2" style="background-image: url({{ asset('uploads/backgrounds/') }});" data-stellar-background-ratio="0.5">
+<div class="hero-wrap hero-wrap-2" style="" data-stellar-background-ratio="0.5">
 	<div class="overlay"></div>
 	<div class="container">
 		<div class="row no-gutters slider-text align-items-end justify-content-start">
@@ -91,7 +91,7 @@
 		<div class="row justify-content-center mb-5 pb-3">
 			<div class="col-md-7 heading-section text-center ftco-animate">
 				@if ( isset($buscados) ) 
-					<h2>Resultados {{count($buscados)}}</h2>
+					<h2>Resultados: {{count($buscados)}}</h2>
 				@else
 					<h5>No se encontraron coincidencias...</h5>
 				@endif
@@ -102,12 +102,16 @@
 			@foreach ( $buscados as $business )
 			<div class="col-sm-6 ftco-animate">
 				<div class="job-post-item p-2 d-block d-lg-flex align-items-center">
+					@if (!empty($business->logo_image))
 					<img src="{{ asset('uploads/logos/' . $business->logo_image) }}" class="img-fluid img-thumbnail mr-4" style="display: inline-block; max-width: 130px;" alt="">
+					@endif
 					<div class="one-third mb-4 mb-md-0" style="width: 100%">
 						<div class="job-post-item-header align-items-center">
+							@if (!empty($business->category_name))
 							<span class="subadge">{{$business->category_name}}</span>
+							@endif
 							<h4 class="mr-2 text-black">{{$business->name}}</h4>
-							<p class="mb-2 text-3-lines">{{$business->description}}</p>
+							<p class="mb-2 text-3-lines">{!! $business->description !!}</p>
 							<a href="{{route('page.organization', $business->id)}}" class=" py-2">Más Información</a>
 						</div>
 					</div>
