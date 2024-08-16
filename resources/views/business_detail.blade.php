@@ -230,7 +230,9 @@ $negocio_direccion = $business->address.', '.$ciudad->name.', Bolivia';
 				</p>
 				@endif
 				@if (!empty($business->telephones)) 
-				<p class="negocio_info"><i class="fa-solid fa-phone"></i> Teléfono: {!! $business->telephones !!}</p>
+				<p class="negocio_info"><i class="fa-solid fa-phone"></i> Teléfono: 
+					<a href="tel:+591{!! $business->telephones !!}">{!! $business->telephones !!}</a>
+				</p>
 				@endif
 				@if (!empty($business->website_url)) 
 				<p class="negocio_info"><i class="fa-solid fa-globe"></i> 
