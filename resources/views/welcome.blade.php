@@ -59,7 +59,7 @@
 							<div class="single-feature">
 								<h4>Trabajo</h4>
 								<p>
-									Lorem ipsum dolor sit amet, consectetur adipisicing.
+									Registra trabajo.
 								</p>
 							</div>
 						</div>
@@ -67,7 +67,7 @@
 							<div class="single-feature">
 								<h4>Encuentros</h4>
 								<p>
-									Lorem ipsum dolor sit amet, consectetur adipisicing.
+									Registra encuentros.
 								</p>
 							</div>
 						</div>
