@@ -1,8 +1,9 @@
 /.phpunit.cache
 /node_modules
 /public/build
+/public/uploads
 /public/hot
-/public/storage
+/public/storage/logs
 /storage/*.key
 /vendor
 .env
