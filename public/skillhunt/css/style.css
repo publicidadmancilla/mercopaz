@@ -9996,3 +9996,8 @@ div.category-wrap div.col-md-2:nth-child(6) div.top-category {
 
 .ftco-bg-dark {
   background: #343a40; }
+
+#contador-visitas{
+  font-size: large;
+  font-family: "Source Sans Pro", Arial, sans-serif;
+}  

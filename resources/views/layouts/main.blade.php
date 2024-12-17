@@ -324,13 +324,7 @@
             <p>  
               <!-- Contador de Visitas -->
               <span><i class="icon-eye" aria-hidden="true"></i>&nbsp;&nbsp;&nbsp;</span> 
-              <span id="sfcy59wy66w3nmxqkxnjrasfyyp253p773f"></span>
-              <script type="text/javascript" src="https://counter11.optistats.ovh/private/counter.js?c=y59wy66w3nmxqkxnjrasfyyp253p773f&down=async" async></script>
-              <noscript>
-                <a href="https://www.contadorvisitasgratis.com" title="gadgets contador de visitas">
-                  <img class="float-right" src="https://counter11.optistats.ovh/private/contadorvisitasgratis.php?c=y59wy66w3nmxqkxnjrasfyyp253p773f" border="0" title="gadgets contador de visitas" alt="gadgets contador de visitas">
-                </a>
-              </noscript>
+              <span id="contador-visitas">{{ $app_setting->contador_visitas }}</span>
             </p>  
           </div>
 
@@ -377,10 +371,6 @@
   <script src="{{ asset('skillhunt/js/jquery.animateNumber.min.js') }}"></script>
 
   <script src="{{ asset('skillhunt/js/scrollax.min.js') }}"></script>
-
-  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
-
-  <script src="{{ asset('skillhunt/js/google-map.js') }}"></script>
 
   <script src="{{ asset('skillhunt/js/main.js') }}"></script>
 
