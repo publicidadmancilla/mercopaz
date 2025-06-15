@@ -8,19 +8,19 @@
     ],
     "license": "MIT",
     "require": {
-        "php": "^8.1.0",
+        "php": "^8.2",
         "guzzlehttp/guzzle": "^7.9.3",
-        "laravel/framework": "^10.48.29",
+        "laravel/framework": "^12.0",
         "laravel/tinker": "^2.10.1",
         "laravel/ui": "^4.6.1",
-        "yajra/laravel-datatables-oracle": "^10.11.4"
+        "yajra/laravel-datatables-oracle": "^12.0"
     },
     "require-dev": {
     	"spatie/laravel-ignition": "^2.9.1",
-        "beyondcode/laravel-dump-server": "^1.9",
+        "beyondcode/laravel-dump-server": "^2.1.0",
         "mockery/mockery": "^1.6.12",
-        "nunomaduro/collision": "^7.12",
-        "phpunit/phpunit": "^10.5.46"
+        "nunomaduro/collision": "^8.1",
+        "phpunit/phpunit": "^11.0"
     },
     "config": {
         "optimize-autoloader": true,
